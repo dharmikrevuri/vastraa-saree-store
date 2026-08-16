@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Checkout - Vastraa</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+
+        /* =====================================================
+           CHECKOUT PAGE
+           ===================================================== */
+
+        .checkout-page {
+            max-width: 1200px;
+
+            margin: 0 auto;
+
+            padding: 60px 7%;
+        }
+
+
+        .checkout-title {
+            margin-bottom: 40px;
+
+            text-align: center;
+        }
+
+
+        .checkout-title p {
+            margin-bottom: 8px;
+
+            color: #8f4054;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            letter-spacing: 2px;
+        }
+
+
+        .checkout-title h1 {
+            color: #382b2e;
+
+            font-size: 38px;
+        }
+
+
+        /* =====================================================
+           CHECKOUT LAYOUT
+           ===================================================== */
+
+        .checkout-container {
+            display: grid;
+
+            grid-template-columns: 1.4fr 0.8fr;
+
+            gap: 35px;
+
+            align-items: start;
+        }
+
+
+        /* =====================================================
+           CHECKOUT CARD
+           ===================================================== */
+
+        .checkout-card {
+            padding: 30px;
+
+            background: white;
+
+            border: 1px solid #eeeeee;
+
+            border-radius: 8px;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+
+        .checkout-card h2 {
+            margin-bottom: 25px;
+
+            color: #382b2e;
+
+            font-size: 24px;
+        }
+
+
+        /* =====================================================
+           FORM
+           ===================================================== */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+
+        .form-group label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            color: #403537;
+
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border: 1px solid #d8c8c0;
+
+            border-radius: 5px;
+
+            background: white;
+
+            color: #333;
+
+            outline: none;
+
+            font-size: 14px;
+
+            transition:
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #8f4054;
+
+            box-shadow:
+                0 0 0 2px rgba(143, 64, 84, 0.1);
+        }
+
+
+        .form-group textarea {
+            min-height: 100px;
+
+            resize: vertical;
+        }
+
+
+        /* =====================================================
+           TWO COLUMN FORM
+           ===================================================== */
+
+        .form-row {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 15px;
+        }
+
+
+        /* =====================================================
+           PAYMENT METHODS
+           ===================================================== */
+
+        .payment-methods {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 12px;
+
+            margin-top: 10px;
+        }
+
+
+        .payment-option {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 14px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            transition:
+                border-color 0.3s ease,
+                background 0.3s ease;
+        }
+
+
+        .payment-option:hover {
+            border-color: #8f4054;
+
+            background: #fffafa;
+        }
+
+
+        .payment-option input {
+            accent-color: #8f4054;
+        }
+
+
+        .payment-option span {
+            color: #403537;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           ORDER SUMMARY
+           ===================================================== */
+
+        .order-summary {
+            position: sticky;
+
+            top: 100px;
+        }
+
+
+        .checkout-items {
+            margin-bottom: 20px;
+        }
+
+
+        .checkout-item {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 14px 0;
+
+            border-bottom: 1px solid #eeeeee;
+        }
+
+
+        .checkout-item img {
+            width: 65px;
+            height: 75px;
+
+            object-fit: cover;
+
+            border-radius: 5px;
+        }
+
+
+        .checkout-item-info {
+            flex: 1;
+        }
+
+
+        .checkout-item-info h3 {
+            margin-bottom: 4px;
+
+            color: #382b2e;
+
+            font-size: 14px;
+        }
+
+
+        .checkout-item-info p {
+            color: #777;
+
+            font-size: 13px;
+        }
+
+
+        .checkout-item-price {
+            color: #8f4054;
+
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           SUMMARY TOTALS
+           ===================================================== */
+
+        .summary-row {
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            margin-top: 15px;
+
+            color: #555;
+
+            font-size: 14px;
+        }
+
+
+        .summary-row.total {
+            margin-top: 20px;
+
+            padding-top: 20px;
+
+            border-top: 1px solid #dddddd;
+
+            color: #382b2e;
+
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+
+        .summary-row.total span:last-child {
+            color: #8f4054;
+        }
+
+
+        /* =====================================================
+           PLACE ORDER BUTTON
+           ===================================================== */
+
+        .place-order-button {
+            width: 100%;
+
+            margin-top: 25px;
+
+            padding: 15px;
+
+            border: none;
+
+            border-radius: 6px;
+
+            background: #8f4054;
+
+            color: white;
+
+            font-size: 15px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition:
+                background 0.3s ease,
+                transform 0.2s ease;
+        }
+
+
+        .place-order-button:hover {
+            background: #713244;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =====================================================
+           EMPTY CART
+           ===================================================== */
+
+        .checkout-empty {
+            padding: 60px 20px;
+
+            text-align: center;
+        }
+
+
+        .checkout-empty h2 {
+            margin-bottom: 10px;
+
+            color: #382b2e;
+        }
+
+
+        .checkout-empty p {
+            margin-bottom: 25px;
+
+            color: #777;
+        }
+
+
+        .back-to-shop {
+            display: inline-block;
+
+            padding: 12px 25px;
+
+            border-radius: 5px;
+
+            background: #8f4054;
+
+            color: white;
+
+            font-weight: 600;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+           ===================================================== */
+
+        @media (max-width: 900px) {
+
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                position: static;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .checkout-page {
+                padding: 40px 5%;
+            }
+
+            .checkout-card {
+                padding: 20px;
+            }
+
+            .checkout-title h1 {
+                font-size: 30px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <header>
+
+        <div class="logo">
+            Vastraa
+        </div>
+
+
+        <nav>
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="index.html#shop">
+                Shop
+            </a>
+
+            <a href="index.html#categories">
+                Collections
+            </a>
+
+            <a href="#">
+                About
+            </a>
+
+            <a href="#">
+                Contact
+            </a>
+
+        </nav>
+
+
+        <div class="cart">
+
+            <button
+                type="button"
+                id="cart-button"
+                aria-label="Shopping cart"
+            >
+
+                🛒
+
+                <span id="cart-count">
+                    0
+                </span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         CHECKOUT
+         ===================================================== -->
+
+    <main class="checkout-page">
+
+
+        <div class="checkout-title">
+
+            <p>
+                VASTRAA
+            </p>
+
+            <h1>
+                Checkout
+            </h1>
+
+        </div>
+
+
+
+        <div
+            class="checkout-container"
+            id="checkout-container"
+        >
+
+
+            <!-- =================================================
+                 CUSTOMER INFORMATION
+                 ================================================= -->
+
+            <section class="checkout-card">
+
+                <h2>
+                    Delivery Information
+                </h2>
+
+
+                <form id="checkout-form">
+
+
+                    <!-- NAME -->
+
+                    <div class="form-group">
+
+                        <label for="customer-name">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="customer-name"
+                            name="customerName"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- PHONE + EMAIL -->
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="customer-phone">
+                                Phone Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="customer-phone"
+                                name="customerPhone"
+                                placeholder="Enter phone number"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="customer-email">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="customer-email"
+                                name="customerEmail"
+                                placeholder="Enter email address"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ADDRESS -->
+
+                    <div class="form-group">
+
+                        <label for="customer-address">
+                            Address
+                        </label>
+
+                        <textarea
+                            id="customer-address"
+                            name="customerAddress"
+                            placeholder="House number, street, area"
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+
+                    <!-- CITY + STATE -->
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="customer-city">
+                                City
+                            </label>
+
+                            <input
+                                type="text"
+                                id="customer-city"
+                                name="customerCity"
+                                placeholder="Enter city"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="customer-state">
+                                State
+                            </label>
+
+                            <input
+                                type="text"
+                                id="customer-state"
+                                name="customerState"
+                                placeholder="Enter state"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PIN CODE -->
+
+                    <div class="form-group">
+
+                        <label for="customer-pincode">
+                            PIN Code
+                        </label>
+
+                        <input
+                            type="text"
+                            id="customer-pincode"
+                            name="customerPincode"
+                            placeholder="Enter PIN code"
+                            maxlength="6"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         PAYMENT METHOD
+                         ================================================= -->
+
+                    <h2>
+                        Payment Method
+                    </h2>
+
+
+                    <div class="payment-methods">
+
+
+                        <label class="payment-option">
+
+                            <input
+                                type="radio"
+                                name="payment"
+                                value="cod"
+                                checked
+                            >
+
+                            <span>
+                                Cash on Delivery
+                            </span>
+
+                        </label>
+
+
+
+                        <label class="payment-option">
+
+                            <input
+                                type="radio"
+                                name="payment"
+                                value="upi"
+                            >
+
+                            <span>
+                                UPI
+                            </span>
+
+                        </label>
+
+
+
+                        <label class="payment-option">
+
+                            <input
+                                type="radio"
+                                name="payment"
+                                value="card"
+                            >
+
+                            <span>
+                                Credit / Debit Card
+                            </span>
+
+                        </label>
+
+
+                    </div>
+
+
+
+                    <!-- PLACE ORDER -->
+
+                    <button
+                        type="submit"
+                        class="place-order-button"
+                    >
+                        Place Order
+                    </button>
+
+
+                </form>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 ORDER SUMMARY
+                 ================================================= -->
+
+            <aside class="checkout-card order-summary">
+
+                <h2>
+                    Order Summary
+                </h2>
+
+
+                <div
+                    class="checkout-items"
+                    id="checkout-items"
+                >
+                    <!-- Products will be inserted here by JavaScript -->
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Subtotal
+                    </span>
+
+                    <span id="checkout-subtotal">
+                        ₹0
+                    </span>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Delivery
+                    </span>
+
+                    <span id="checkout-delivery">
+                        Free
+                    </span>
+
+                </div>
+
+
+                <div class="summary-row total">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <span id="checkout-total">
+                        ₹0
+                    </span>
+
+                </div>
+
+
+            </aside>
+
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
+    <script>
+
+        // =====================================================
+        // CART DATA
+        // =====================================================
+
+        let cart =
+            JSON.parse(
+                localStorage.getItem("vastraa-cart")
+            ) || [];
+
+
+
+        // =====================================================
+        // CART COUNT
+        // =====================================================
+
+        function updateCartCount() {
+
+            const cartCount =
+                document.getElementById("cart-count");
+
+
+            if (!cartCount) {
+                return;
+            }
+
+
+            const totalQuantity =
+                cart.reduce(
+                    function(total, item) {
+
+                        return total +
+                            Number(item.quantity || 0);
+
+                    },
+                    0
+                );
+
+
+            cartCount.textContent =
+                totalQuantity;
+
+        }
+
+
+
+        // =====================================================
+        // DISPLAY CHECKOUT PRODUCTS
+        // =====================================================
+
+        function renderCheckout() {
+
+            const checkoutItems =
+                document.getElementById(
+                    "checkout-items"
+                );
+
+
+            const checkoutContainer =
+                document.getElementById(
+                    "checkout-container"
+                );
+
+
+           if (cart.length === 0) {
+
+    checkoutContainer.innerHTML = `
+
+        <div class="checkout-card checkout-empty">
+
+            <h2>
+                Your cart is empty
+            </h2>
+
+            <p>
+                Add some beautiful sarees
+                before proceeding to checkout.
+            </p>
+
+            <a
+                href="index.html"
+                class="back-to-shop"
+            >
+                Back to Shop
+            </a>
+
+        </div>
+
+    `;
+
+    return;
+
+}
+
+
+            let subtotal = 0;
+
+
+            checkoutItems.innerHTML =
+                cart.map(
+                    function(item) {
+
+                        const itemTotal =
+                            Number(item.price) *
+                            Number(item.quantity);
+
+
+                        subtotal += itemTotal;
+
+
+                        return `
+
+                            <div class="checkout-item">
+
+                                <img
+                                    src="${item.image}"
+                                    alt="${item.name}"
+                                >
+
+
+                                <div class="checkout-item-info">
+
+                                    <h3>
+                                        ${item.name}
+                                    </h3>
+
+                                    <p>
+                                        ₹${Number(item.price).toLocaleString("en-IN")}
+                                        ×
+                                        ${item.quantity}
+                                    </p>
+
+                                </div>
+
+
+                                <span class="checkout-item-price">
+
+                                    ₹${itemTotal.toLocaleString("en-IN")}
+
+                                </span>
+
+                            </div>
+
+                        `;
+
+                    }
+                ).join("");
+
+
+            document.getElementById(
+                "checkout-subtotal"
+            ).textContent =
+                "₹" +
+                subtotal.toLocaleString("en-IN");
+
+
+            document.getElementById(
+                "checkout-total"
+            ).textContent =
+                "₹" +
+                subtotal.toLocaleString("en-IN");
+
+
+            updateCartCount();
+
+        }
+
+
+
+        // =====================================================
+        // PLACE ORDER
+        // =====================================================
+
+        const checkoutForm =
+            document.getElementById("checkout-form");
+
+        checkoutForm.addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+                // Check cart
+                if (cart.length === 0) {
+                    alert("Your cart is empty.");
+                    return;
+                }
+
+                // Get form data
+                const formData =
+                    new FormData(checkoutForm);
+
+                const customerName =
+                    formData.get("customerName");
+
+                const customerPhone =
+                    formData.get("customerPhone");
+
+                const customerEmail =
+                    formData.get("customerEmail");
+
+                const customerAddress =
+                    formData.get("customerAddress");
+
+                const customerCity =
+                    formData.get("customerCity");
+
+                const customerState =
+                    formData.get("customerState");
+
+                const customerPincode =
+                    formData.get("customerPincode");
+
+                const paymentMethod =
+                    formData.get("payment");
+
+
+                // Calculate total
+                const orderTotal = cart.reduce(function(total, item) {
+
+                    const price = parseFloat(
+                        String(item.price).replace(/[₹,]/g, "")
+                    );
+
+                    const quantity = Number(item.quantity);
+
+                    return total + (price * quantity);
+
+                }, 0);
+
+
+
+
+                // Create order number
+                const orderNumber =
+                    "VAS" +
+                    Date.now()
+                        .toString()
+                        .slice(-8);
+
+
+                // Create order for backend
+
+                const order = {
+
+                    orderNumber: orderNumber,
+
+                    customerName: customerName,
+
+                    phone: customerPhone,
+
+                    email: customerEmail,
+
+                    address: customerAddress,
+
+                    city: customerCity,
+
+                    state: customerState,
+
+                    pincode: customerPincode,
+
+                    payment: paymentMethod,
+
+                    total: orderTotal,
+
+                    status: "Order Placed",
+
+                    orderDate: new Date().toISOString().slice(0, 19),
+
+                    orderItems: cart.map(
+                        function(item) {
+
+                            return {
+
+                                productName: item.name,
+
+                                image: item.image,
+
+                                price: Number(item.price),
+
+                                quantity: Number(item.quantity)
+
+                            };
+
+                        }
+                    )
+
+                };
+
+
+                try {
+
+                    // Send order to Spring Boot backend
+                    const response =
+                        await fetch("http://localhost:8080/orders", {
+
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+
+                            body: JSON.stringify(order)
+
+                        });
+
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            "Failed to place order"
+                        );
+
+                    }
+
+
+                    // Get saved order from backend
+                    const savedOrder =
+                        await response.json();
+
+
+                    // Save latest order locally
+                    localStorage.setItem(
+                        "vastraa-last-order",
+                        JSON.stringify(savedOrder)
+                    );
+
+
+                    // Save all orders locally
+                    let orders =
+                        JSON.parse(
+                            localStorage.getItem(
+                                "vastraa-orders"
+                            )
+                        ) || [];
+
+
+                    orders.push(savedOrder);
+
+
+                    localStorage.setItem(
+                        "vastraa-orders",
+                        JSON.stringify(orders)
+                    );
+
+
+                    // Clear cart
+                    localStorage.removeItem(
+                        "vastraa-cart"
+                    );
+
+
+                    // Go to success page
+                    window.location.href =
+                        "order-success.html";
+
+
+                } catch (error) {
+
+                    console.error(
+                        "Order error:",
+                        error
+                    );
+
+                    alert(
+                        "Unable to place order. Please make sure the backend server is running."
+                    );
+
+                }
+
+            }
+        );
+
+
+
+        // =====================================================
+        // INITIALIZE
+        // =====================================================
+
+        renderCheckout();
+
+    </script>
+
+
+</body>
+
+</html>

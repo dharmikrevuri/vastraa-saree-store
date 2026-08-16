@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Order Successful - Vastraa</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+
+        /* =====================================================
+           ORDER SUCCESS PAGE
+           ===================================================== */
+
+        .success-page {
+            min-height: calc(100vh - 80px);
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 60px 20px;
+
+            background: #faf7f5;
+        }
+
+
+        .success-card {
+            width: 100%;
+
+            max-width: 700px;
+
+            padding: 50px 40px;
+
+            text-align: center;
+
+            background: white;
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 10px 35px rgba(0, 0, 0, 0.08);
+        }
+
+
+        /* =====================================================
+           SUCCESS ICON
+           ===================================================== */
+
+        .success-icon {
+            width: 80px;
+
+            height: 80px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin: 0 auto 25px;
+
+            border-radius: 50%;
+
+            background: #8f4054;
+
+            color: white;
+
+            font-size: 42px;
+
+            font-weight: bold;
+        }
+
+
+        /* =====================================================
+           TITLE
+           ===================================================== */
+
+        .success-card h1 {
+            margin-bottom: 12px;
+
+            color: #382b2e;
+
+            font-size: 34px;
+        }
+
+
+        .success-message {
+            margin-bottom: 30px;
+
+            color: #777;
+
+            line-height: 1.7;
+
+            font-size: 15px;
+        }
+
+
+        /* =====================================================
+           ORDER INFORMATION
+           ===================================================== */
+
+        .order-information {
+            margin: 25px 0;
+
+            padding: 20px;
+
+            border: 1px solid #eeeeee;
+
+            border-radius: 7px;
+
+            background: #fffafa;
+        }
+
+
+        .order-information p {
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            margin: 10px 0;
+
+            color: #555;
+
+            font-size: 14px;
+        }
+
+
+        .order-information p strong {
+            color: #382b2e;
+        }
+
+
+        .order-number {
+            color: #8f4054 !important;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           ORDER ITEMS
+           ===================================================== */
+
+        .success-items {
+            margin-top: 25px;
+
+            text-align: left;
+        }
+
+
+        .success-items h2 {
+            margin-bottom: 15px;
+
+            color: #382b2e;
+
+            font-size: 20px;
+        }
+
+
+        .success-item {
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            padding: 12px 0;
+
+            border-bottom: 1px solid #eeeeee;
+        }
+
+
+        .success-item img {
+            width: 55px;
+
+            height: 65px;
+
+            object-fit: cover;
+
+            border-radius: 5px;
+        }
+
+
+        .success-item-info {
+            flex: 1;
+        }
+
+
+        .success-item-info h3 {
+            margin-bottom: 5px;
+
+            color: #382b2e;
+
+            font-size: 14px;
+        }
+
+
+        .success-item-info p {
+            color: #777;
+
+            font-size: 13px;
+        }
+
+
+        .success-item-price {
+            color: #8f4054;
+
+            font-size: 14px;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           DELIVERY MESSAGE
+           ===================================================== */
+
+        .delivery-message {
+            margin-top: 25px;
+
+            padding: 15px;
+
+            border-radius: 6px;
+
+            background: #f7f1ef;
+
+            color: #555;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+           BUTTON
+           ===================================================== */
+
+        .success-button {
+            display: inline-block;
+
+            margin-top: 30px;
+
+            padding: 14px 30px;
+
+            border-radius: 6px;
+
+            background: #8f4054;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+            transition:
+                background 0.3s ease,
+                transform 0.2s ease;
+        }
+
+
+        .success-button:hover {
+            background: #713244;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+           ===================================================== */
+
+        @media (max-width: 600px) {
+
+            .success-page {
+                padding: 30px 15px;
+            }
+
+
+            .success-card {
+                padding: 35px 20px;
+            }
+
+
+            .success-card h1 {
+                font-size: 28px;
+            }
+
+
+            .order-information p {
+                flex-direction: column;
+
+                gap: 3px;
+            }
+
+
+            .success-item-price {
+                font-size: 13px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <header>
+
+        <div class="logo">
+            Vastraa
+        </div>
+
+
+        <nav>
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="index.html#shop">
+                Shop
+            </a>
+
+            <a href="index.html#categories">
+                Collections
+            </a>
+
+            <a href="#">
+                About
+            </a>
+
+            <a href="#">
+                Contact
+            </a>
+
+        </nav>
+
+
+        <div class="cart">
+
+            <button
+                type="button"
+                id="cart-button"
+                aria-label="Shopping cart"
+            >
+
+                🛒
+
+                <span id="cart-count">
+                    0
+                </span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         ORDER SUCCESS
+         ===================================================== -->
+
+    <main class="success-page">
+
+
+        <div class="success-card">
+
+
+            <!-- SUCCESS ICON -->
+
+            <div class="success-icon">
+                ✓
+            </div>
+
+
+            <!-- TITLE -->
+
+            <h1>
+                Order Placed Successfully!
+            </h1>
+
+
+            <p class="success-message">
+                Thank you for shopping with Vastraa.
+                Your order has been received successfully.
+            </p>
+
+
+
+            <!-- ORDER INFORMATION -->
+
+            <div
+                class="order-information"
+                id="order-information"
+            >
+
+                <!-- Order details will be inserted here -->
+
+            </div>
+
+
+
+            <!-- ORDER ITEMS -->
+
+            <div class="success-items">
+
+                <h2>
+                    Your Order
+                </h2>
+
+
+                <div id="success-items">
+
+                    <!-- Products will be inserted here -->
+
+                </div>
+
+            </div>
+
+
+
+            <!-- DELIVERY -->
+
+            <div class="delivery-message">
+
+                🚚 Your order will be delivered within
+                <strong>3–7 business days</strong>.
+
+            </div>
+
+
+
+            <!-- HOME BUTTON -->
+
+            <a
+                href="index.html"
+                class="success-button"
+            >
+                Continue Shopping
+            </a>
+
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
+    <script>
+
+        // =====================================================
+        // GET LATEST ORDER
+        // =====================================================
+
+        const order =
+            JSON.parse(
+                localStorage.getItem(
+                    "vastraa-last-order"
+                )
+            );
+
+
+        // =====================================================
+        // CHECK ORDER
+        // =====================================================
+
+        if (!order) {
+
+            document.querySelector(
+                ".success-card"
+            ).innerHTML = `
+
+                <div class="success-icon">
+                    !
+                </div>
+
+                <h1>
+                    No Order Found
+                </h1>
+
+                <p class="success-message">
+                    We could not find your recent order.
+                </p>
+
+                <a
+                    href="index.html"
+                    class="success-button"
+                >
+                    Back to Shop
+                </a>
+
+            `;
+
+        }
+
+
+        // =====================================================
+        // DISPLAY LATEST ORDER
+        // =====================================================
+
+        else {
+
+            const orderInformation =
+                document.getElementById(
+                    "order-information"
+                );
+
+
+            const successItems =
+                document.getElementById(
+                    "success-items"
+                );
+
+
+            // =================================================
+            // ORDER DATE
+            // =================================================
+
+            const orderDate =
+                new Date(
+                    order.orderDate
+                );
+
+
+            const formattedDate =
+                orderDate.toLocaleDateString(
+                    "en-IN",
+                    {
+                        day: "2-digit",
+                        month: "long",
+                        year: "numeric"
+                    }
+                );
+
+
+            // =================================================
+            // PAYMENT NAME
+            // =================================================
+
+            const paymentNames = {
+
+                cod:
+                    "Cash on Delivery",
+
+                upi:
+                    "UPI",
+
+                card:
+                    "Credit / Debit Card"
+
+            };
+
+
+            const paymentName =
+                paymentNames[
+                    order.payment
+                ] || order.payment || "Not specified";
+
+
+            // =================================================
+            // ORDER INFORMATION
+            // =================================================
+
+            orderInformation.innerHTML = `
+
+                <p>
+
+                    <strong>
+                        Order ID
+                    </strong>
+
+                    <span class="order-number">
+                        ${order.orderNumber || "Not available"}
+                    </span>
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Customer
+                    </strong>
+
+                    <span>
+                        ${order.customerName || "Not available"}
+                    </span>
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Phone
+                    </strong>
+
+                    <span>
+                        ${order.phone || "Not available"}
+                    </span>
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Email
+                    </strong>
+
+                    <span>
+                        ${order.email || "Not available"}
+                    </span>
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Address
+                    </strong>
+
+                    <span>
+                        ${order.address || "Not available"}
+                    </span>
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        City
+                    </strong>
+
+                    <span>
+                        ${order.city || "Not available"}
+                    </span>
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        State
+                    </strong>
+
+                    <span>
+                        ${order.state || "Not available"}
+                    </span>
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Pincode
+                    </strong>
+
+                    <span>
+                        ${order.pincode || "Not available"}
+                    </span>
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Order Date
+                    </strong>
+
+                    <span>
+                        ${formattedDate}
+                    </span>
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Payment
+                    </strong>
+
+                    <span>
+                        ${paymentName}
+                    </span>
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Status
+                    </strong>
+
+                    <span>
+                        ${order.status || "Order Placed"}
+                    </span>
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Total
+                    </strong>
+
+                    <span>
+                        ₹${Number(
+                            order.total || 0
+                        ).toLocaleString("en-IN")}
+                    </span>
+
+                </p>
+
+            `;
+
+
+            // =================================================
+            // ORDER ITEMS
+            // =================================================
+
+            const orderItems =
+                Array.isArray(order.orderItems)
+                    ? order.orderItems
+                    : [];
+
+
+            if (orderItems.length === 0) {
+
+                successItems.innerHTML = `
+
+                    <p>
+                        No order items found.
+                    </p>
+
+                `;
+
+            }
+
+            else {
+
+                successItems.innerHTML =
+                    orderItems
+                        .map(
+                            function(item) {
+
+                                const itemTotal =
+                                    Number(item.price || 0) *
+                                    Number(item.quantity || 0);
+
+
+                                return `
+
+                                    <div class="success-item">
+
+                                        <img
+                                            src="${item.image || ""}"
+                                            alt="${item.productName || "Product"}"
+                                        >
+
+
+                                        <div class="success-item-info">
+
+                                            <h3>
+                                                ${item.productName || "Product"}
+                                            </h3>
+
+
+                                            <p>
+
+                                                ₹${Number(
+                                                    item.price || 0
+                                                ).toLocaleString("en-IN")}
+
+                                                ×
+
+                                                ${item.quantity || 0}
+
+                                            </p>
+
+                                        </div>
+
+
+                                        <span class="success-item-price">
+
+                                            ₹${itemTotal.toLocaleString("en-IN")}
+
+                                        </span>
+
+                                    </div>
+
+                                `;
+
+                            }
+                        )
+                        .join("");
+
+            }
+
+
+            // =================================================
+            // CART COUNT
+            // =================================================
+
+            const cartCount =
+                document.getElementById(
+                    "cart-count"
+                );
+
+
+            const cart =
+                JSON.parse(
+                    localStorage.getItem(
+                        "vastraa-cart"
+                    )
+                ) || [];
+
+
+            const totalQuantity =
+                cart.reduce(
+                    function(total, item) {
+
+                        return total +
+                            Number(
+                                item.quantity || 0
+                            );
+
+                    },
+                    0
+                );
+
+
+            cartCount.textContent =
+                totalQuantity;
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>
