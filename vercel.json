@@ -3,6 +3,22 @@
     {
       "source": "/",
       "destination": "/html/index.html"
+    },
+    {
+      "source": "/product.html",
+      "destination": "/html/product.html"
+    },
+    {
+      "source": "/checkout.html",
+      "destination": "/html/checkout.html"
+    },
+    {
+      "source": "/order-success.html",
+      "destination": "/html/order-success.html"
+    },
+    {
+      "source": "/vastraa-orders.html",
+      "destination": "/html/vastraa-orders.html"
     }
   ]
 }
